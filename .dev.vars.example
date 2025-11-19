@@ -1,0 +1,23 @@
+# Cloudflare Workers Environment Variables
+# Copy this file to .dev.vars (for local development) or set these in Cloudflare Dashboard
+
+# Admin Credentials
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD=your_secure_password_here
+
+# OpenAI API Key (for AI content generation)
+OPENAI_API_KEY=sk-your-openai-api-key-here
+
+# Mocha Users Service (Optional - only if using OAuth)
+# Leave these empty if using local authentication only
+MOCHA_USERS_SERVICE_API_URL=
+MOCHA_USERS_SERVICE_API_KEY=
+
+# JWT Secret (for local authentication tokens)
+# Generate a random secret: openssl rand -base64 32
+JWT_SECRET=your-jwt-secret-key-here
+
+# Session Secret (for session tokens)
+# Generate a random secret: openssl rand -base64 32
+SESSION_SECRET=your-session-secret-key-here
+
