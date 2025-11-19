@@ -121,19 +121,9 @@ export default function BlockSidebar({ onAddBlock, isCollapsed, onToggle, select
                   </div>
                 </button>
                 
-                {/* AI Generate Button */}
+                {/* Separator */}
                 {!isCollapsed && (
-                  <button
-                    onClick={() => onAddBlock(type as EmailBlockTypeT, true)}
-                    className={`w-full p-2 text-left rounded-lg border-2 ${config.borderColor} ${config.bgColor} hover:opacity-80 transition-all group`}
-                  >
-                    <div className="flex items-center gap-2">
-                      <Wand2 className={`w-4 h-4 ${config.color}`} />
-                      <span className={`text-sm font-medium ${config.color}`}>
-                        Generate {config.label} with AI
-                      </span>
-                    </div>
-                  </button>
+                  <div className="my-3 border-t border-gray-200" />
                 )}
               </div>
             ))}

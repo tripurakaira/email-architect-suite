@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
-import { X, Mail, Clock, MousePointer, Type, Eye, RefreshCw, Calendar } from 'lucide-react';
+import { X, Mail, Clock, MousePointer, Type, Eye, RefreshCw, Calendar, Wand2 } from 'lucide-react';
 import { EmailBlock, BLOCK_TYPE_CONFIG } from '@/shared/types';
 import RichTextEditor from './RichTextEditor';
 
@@ -107,7 +107,7 @@ export default function EmailBlockModal({ block, onClose, onSave }: EmailBlockMo
 
   const handleRewriteContent = async (tone: 'friendly' | 'professional' | 'casual' | 'persuasive' | 'urgent') => {
     setIsRewriting(true);
-    
+
     try {
       const response = await fetch('/api/ai/rewrite-content', {
         method: 'POST',
@@ -126,7 +126,7 @@ export default function EmailBlockModal({ block, onClose, onSave }: EmailBlockMo
       }
 
       const rewrittenContent = await response.json();
-      
+
       // Update form with rewritten content
       setValue('subject_line', rewrittenContent.subject_line || watchedValues.subject_line);
       setValue('preview_text', rewrittenContent.preview_text || watchedValues.preview_text);
@@ -138,6 +138,15 @@ export default function EmailBlockModal({ block, onClose, onSave }: EmailBlockMo
     } finally {
       setIsRewriting(false);
     }
+  };
+
+  const handleGenerateSample = () => {
+    // Generate sample content for demonstration
+    setValue('subject_line', 'Welcome to Our Amazing Platform!');
+    setValue('preview_text', 'We\'re thrilled to have you on board!');
+    setValue('body_copy', 'Hello there,\n\nWelcome to our amazing platform! We\'re so excited to have you join our community.\n\nHere\'s what you can expect:\n\n• Personalized recommendations\n• Exclusive content\n• Amazing support\n\nGet started today and discover all the wonderful features we have prepared for you.\n\nLooking forward to your journey with us!');
+    setValue('cta_text', 'Get Started');
+    setValue('cta_url', 'https://example.com');
   };
 
   const formatDelay = () => {
@@ -301,6 +310,14 @@ export default function EmailBlockModal({ block, onClose, onSave }: EmailBlockMo
                       Email Body
                     </label>
                     <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={handleGenerateSample}
+                        className="px-3 py-1 text-xs bg-purple-100 text-purple-700 rounded hover:bg-purple-200 transition-colors flex items-center gap-1"
+                      >
+                        <Wand2 className="w-3 h-3" />
+                        Generate sample content
+                      </button>
                       <span className="text-xs text-gray-500">AI Rewrite:</span>
                       <button
                         type="button"
